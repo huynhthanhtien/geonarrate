@@ -275,6 +275,62 @@ class AnalyticsHour(BaseModel):
     plays: int
 
 
+class AnalyticsTotals(BaseModel):
+    plays: int
+    completes: int
+    devices: int
+    completion_rate: float | None
+
+
+class AnalyticsAttentionPoi(BaseModel):
+    id: str
+    name: str
+    plays: int
+    completes: int
+    skips: int
+    completion_rate: float | None
+
+
+class AnalyticsAttention(BaseModel):
+    min_plays: int
+    least_played: list[AnalyticsAttentionPoi]
+    most_abandoned: list[AnalyticsAttentionPoi]
+
+
+class AnalyticsTicketCounts(BaseModel):
+    issued: int
+    activated: int
+    activation_rate: float | None
+    valid: int
+    expiring: int
+    expiring_unused: int
+    revoked: int
+    expired: int
+
+
+class AnalyticsTicketTour(AnalyticsTicketCounts):
+    id: str
+    name: str
+
+
+class AnalyticsTickets(AnalyticsTicketCounts):
+    expiring_days: int
+    by_tour: list[AnalyticsTicketTour]
+
+
+class AnalyticsSkipPoi(BaseModel):
+    id: str
+    name: str
+    skips: int
+    avg_position: float
+
+
+class AnalyticsSkips(BaseModel):
+    total: int
+    buckets: list[int]
+    by_poi: list[AnalyticsSkipPoi]
+
+
 class AnalyticsOut(BaseModel):
     plays: int
     completes: int
@@ -285,6 +341,10 @@ class AnalyticsOut(BaseModel):
     top_pois: list[AnalyticsTop]
     by_lang: list[AnalyticsLang]
     by_day: list[AnalyticsDay]
+    previous: AnalyticsTotals | None = None
+    attention: AnalyticsAttention | None = None
+    tickets: AnalyticsTickets | None = None
+    skips: AnalyticsSkips | None = None
 
 
 class PublicTourOut(BaseModel):

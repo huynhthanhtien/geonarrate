@@ -290,4 +290,17 @@ class CatalogService:
             raise InvalidContentError("invalid_timezone", "Múi giờ không hợp lệ") from None
         finish = end or self._clock()
         begin = start or finish - timedelta(days=30)
-        return await self._analytics.summary(begin, finish, tour_id, lang, tz)
+        result = await self._analytics.summary(begin, finish, tour_id, lang, tz)
+        result["attention"] = await self._analytics.attention(begin, finish, tour_id, lang)
+        result["tickets"] = await self._analytics.ticket_stats(self._clock(), tour_id)
+        result["skips"] = await self._analytics.skip_stats(begin, finish, tour_id, lang)
+
+        span = finish - begin
+        span = finish - begin
+        # Kỳ liền trước dài bằng kỳ đang xem, nối sát ngay trước `begin`
+        result["previous"] = (
+            await self._analytics.totals(begin - span, begin, tour_id, lang)
+            if span > timedelta(0)
+            else None
+        )
+        return result
