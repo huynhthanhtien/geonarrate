@@ -198,6 +198,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         setNotice(tRef.current("player.missingFile", { name: file.name }));
         return;
       }
+            const interrupted = current.current;
+      if (interrupted && !interrupted.finished && interrupted.file.poi_id !== file.poi_id) {
+        recordEvent(
+          interrupted.file.poi_id, manifest.lang, "skip", interrupted.trigger, elapsedRef.current * 1000,
+        );
+      }
       if (trigger === "manual") tracker.markPlayed(file.poi_id, Date.now());
       setNotice(null);
       player.pause();
@@ -310,6 +316,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       playRef.current = () => undefined;
       sub?.remove();
       void stopTourLocation(onLocation).catch(() => undefined);
+      const clip = current.current;
+      if (clip && !clip.finished) {
+        recordEvent(clip.file.poi_id, manifest.lang, "skip", clip.trigger, elapsedRef.current * 1000);
+      }
       const player = playerRef.current;
       playerRef.current = null;
       current.current = null;

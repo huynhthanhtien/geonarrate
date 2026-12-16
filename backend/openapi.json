@@ -3110,6 +3110,80 @@
         ],
         "title": "AffectedTour"
       },
+      "AnalyticsAttention": {
+        "properties": {
+          "min_plays": {
+            "type": "integer",
+            "title": "Min Plays"
+          },
+          "least_played": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsAttentionPoi"
+            },
+            "type": "array",
+            "title": "Least Played"
+          },
+          "most_abandoned": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsAttentionPoi"
+            },
+            "type": "array",
+            "title": "Most Abandoned"
+          }
+        },
+        "type": "object",
+        "required": [
+          "min_plays",
+          "least_played",
+          "most_abandoned"
+        ],
+        "title": "AnalyticsAttention"
+      },
+      "AnalyticsAttentionPoi": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          },
+          "completes": {
+            "type": "integer",
+            "title": "Completes"
+          },
+          "skips": {
+            "type": "integer",
+            "title": "Skips"
+          },
+          "completion_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "plays",
+          "completes",
+          "skips",
+          "completion_rate"
+        ],
+        "title": "AnalyticsAttentionPoi"
+      },
       "AnalyticsDay": {
         "properties": {
           "day": {
@@ -3229,6 +3303,46 @@
             },
             "type": "array",
             "title": "By Day"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTotals"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "attention": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsAttention"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tickets": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsTickets"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skips": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnalyticsSkips"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -3244,6 +3358,196 @@
           "by_day"
         ],
         "title": "AnalyticsOut"
+      },
+      "AnalyticsSkipPoi": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "skips": {
+            "type": "integer",
+            "title": "Skips"
+          },
+          "avg_position": {
+            "type": "number",
+            "title": "Avg Position"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "skips",
+          "avg_position"
+        ],
+        "title": "AnalyticsSkipPoi"
+      },
+      "AnalyticsSkips": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "buckets": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Buckets"
+          },
+          "by_poi": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsSkipPoi"
+            },
+            "type": "array",
+            "title": "By Poi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "buckets",
+          "by_poi"
+        ],
+        "title": "AnalyticsSkips"
+      },
+      "AnalyticsTicketTour": {
+        "properties": {
+          "issued": {
+            "type": "integer",
+            "title": "Issued"
+          },
+          "activated": {
+            "type": "integer",
+            "title": "Activated"
+          },
+          "activation_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activation Rate"
+          },
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "expiring": {
+            "type": "integer",
+            "title": "Expiring"
+          },
+          "expiring_unused": {
+            "type": "integer",
+            "title": "Expiring Unused"
+          },
+          "revoked": {
+            "type": "integer",
+            "title": "Revoked"
+          },
+          "expired": {
+            "type": "integer",
+            "title": "Expired"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issued",
+          "activated",
+          "activation_rate",
+          "valid",
+          "expiring",
+          "expiring_unused",
+          "revoked",
+          "expired",
+          "id",
+          "name"
+        ],
+        "title": "AnalyticsTicketTour"
+      },
+      "AnalyticsTickets": {
+        "properties": {
+          "issued": {
+            "type": "integer",
+            "title": "Issued"
+          },
+          "activated": {
+            "type": "integer",
+            "title": "Activated"
+          },
+          "activation_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Activation Rate"
+          },
+          "valid": {
+            "type": "integer",
+            "title": "Valid"
+          },
+          "expiring": {
+            "type": "integer",
+            "title": "Expiring"
+          },
+          "expiring_unused": {
+            "type": "integer",
+            "title": "Expiring Unused"
+          },
+          "revoked": {
+            "type": "integer",
+            "title": "Revoked"
+          },
+          "expired": {
+            "type": "integer",
+            "title": "Expired"
+          },
+          "expiring_days": {
+            "type": "integer",
+            "title": "Expiring Days"
+          },
+          "by_tour": {
+            "items": {
+              "$ref": "#/components/schemas/AnalyticsTicketTour"
+            },
+            "type": "array",
+            "title": "By Tour"
+          }
+        },
+        "type": "object",
+        "required": [
+          "issued",
+          "activated",
+          "activation_rate",
+          "valid",
+          "expiring",
+          "expiring_unused",
+          "revoked",
+          "expired",
+          "expiring_days",
+          "by_tour"
+        ],
+        "title": "AnalyticsTickets"
       },
       "AnalyticsTop": {
         "properties": {
@@ -3272,6 +3576,41 @@
           "completes"
         ],
         "title": "AnalyticsTop"
+      },
+      "AnalyticsTotals": {
+        "properties": {
+          "plays": {
+            "type": "integer",
+            "title": "Plays"
+          },
+          "completes": {
+            "type": "integer",
+            "title": "Completes"
+          },
+          "devices": {
+            "type": "integer",
+            "title": "Devices"
+          },
+          "completion_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "plays",
+          "completes",
+          "devices",
+          "completion_rate"
+        ],
+        "title": "AnalyticsTotals"
       },
       "AnalyticsTrigger": {
         "properties": {

@@ -3,6 +3,7 @@
 import asyncio
 import logging
 import signal
+import sys
 
 from app.core import database
 from app.core.config import get_settings
@@ -17,7 +18,8 @@ async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     task = asyncio.current_task()
     loop = asyncio.get_running_loop()
-    if task is not None:
+    # Windows không hỗ trợ add_signal_handler
+    if task is not None and sys.platform != "win32":
         loop.add_signal_handler(signal.SIGTERM, task.cancel)
     try:
         async with magpie_runtime(get_settings()) as magpie:
@@ -38,7 +40,8 @@ async def main() -> None:
             finally:
                 await database.disconnect()
     finally:
-        loop.remove_signal_handler(signal.SIGTERM)
+        if sys.platform != "win32":
+            loop.remove_signal_handler(signal.SIGTERM)
 
 
 if __name__ == "__main__":

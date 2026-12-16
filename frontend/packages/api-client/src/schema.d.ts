@@ -953,6 +953,30 @@ export interface components {
             /** Name */
             name: string;
         };
+        /** AnalyticsAttention */
+        AnalyticsAttention: {
+            /** Min Plays */
+            min_plays: number;
+            /** Least Played */
+            least_played: components["schemas"]["AnalyticsAttentionPoi"][];
+            /** Most Abandoned */
+            most_abandoned: components["schemas"]["AnalyticsAttentionPoi"][];
+        };
+        /** AnalyticsAttentionPoi */
+        AnalyticsAttentionPoi: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Plays */
+            plays: number;
+            /** Completes */
+            completes: number;
+            /** Skips */
+            skips: number;
+            /** Completion Rate */
+            completion_rate: number | null;
+        };
         /** AnalyticsDay */
         AnalyticsDay: {
             /**
@@ -999,6 +1023,76 @@ export interface components {
             by_lang: components["schemas"]["AnalyticsLang"][];
             /** By Day */
             by_day: components["schemas"]["AnalyticsDay"][];
+            previous?: components["schemas"]["AnalyticsTotals"] | null;
+            attention?: components["schemas"]["AnalyticsAttention"] | null;
+            tickets?: components["schemas"]["AnalyticsTickets"] | null;
+            skips?: components["schemas"]["AnalyticsSkips"] | null;
+        };
+        /** AnalyticsSkipPoi */
+        AnalyticsSkipPoi: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Skips */
+            skips: number;
+            /** Avg Position */
+            avg_position: number;
+        };
+        /** AnalyticsSkips */
+        AnalyticsSkips: {
+            /** Total */
+            total: number;
+            /** Buckets */
+            buckets: number[];
+            /** By Poi */
+            by_poi: components["schemas"]["AnalyticsSkipPoi"][];
+        };
+        /** AnalyticsTicketTour */
+        AnalyticsTicketTour: {
+            /** Issued */
+            issued: number;
+            /** Activated */
+            activated: number;
+            /** Activation Rate */
+            activation_rate: number | null;
+            /** Valid */
+            valid: number;
+            /** Expiring */
+            expiring: number;
+            /** Expiring Unused */
+            expiring_unused: number;
+            /** Revoked */
+            revoked: number;
+            /** Expired */
+            expired: number;
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+        };
+        /** AnalyticsTickets */
+        AnalyticsTickets: {
+            /** Issued */
+            issued: number;
+            /** Activated */
+            activated: number;
+            /** Activation Rate */
+            activation_rate: number | null;
+            /** Valid */
+            valid: number;
+            /** Expiring */
+            expiring: number;
+            /** Expiring Unused */
+            expiring_unused: number;
+            /** Revoked */
+            revoked: number;
+            /** Expired */
+            expired: number;
+            /** Expiring Days */
+            expiring_days: number;
+            /** By Tour */
+            by_tour: components["schemas"]["AnalyticsTicketTour"][];
         };
         /** AnalyticsTop */
         AnalyticsTop: {
@@ -1010,6 +1104,17 @@ export interface components {
             plays: number;
             /** Completes */
             completes: number;
+        };
+        /** AnalyticsTotals */
+        AnalyticsTotals: {
+            /** Plays */
+            plays: number;
+            /** Completes */
+            completes: number;
+            /** Devices */
+            devices: number;
+            /** Completion Rate */
+            completion_rate: number | null;
         };
         /** AnalyticsTrigger */
         AnalyticsTrigger: {
